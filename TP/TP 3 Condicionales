@@ -1,0 +1,152 @@
+#TP 3 CONDICIONALES
+
+#Ejercicio 1 
+
+edad = int(input("Ingrese su edad: "));
+
+if edad >= 18:
+    print("Eres mayor de edad.");
+elif edad < 18:
+    print("Eres menor");
+
+#Ejercicio 2
+
+nota = int(input("Ingrese su nota: "));
+
+if nota >= 6:
+    print("Aprobado");
+elif nota < 6:
+    print("Desaprobado.");
+
+#Ejercicio 3
+
+numero = int(input("Ingrese un numero par: "));
+
+if numero % 2 == 0:
+    print("El numero es par.")
+else:
+    print("Por favor, ingrese un numero par.")
+
+#Ejercicio 4
+
+edades = int(input("Ingrese su edad: "));
+
+if edades < 12:
+    print("Tu categoria es: Niño/a (Menor de 12 años)")
+elif edades >= 12 and edad < 18:
+    print("Tu categoria es: Adolecente (Mayor de 12 años, menor de 18 años)")
+elif edades >= 18 and edades < 30:
+    print("Tu categoria es: Adulto/a joven (Mayor de 18 años, menor de 30 años)")
+elif edades >= 30:
+    print("Tu categoria es adulto (Mayor de 30 años)")
+
+#Ejercicio 5
+
+contraseña = input("Ingrese una contraseña entre 7 y 14 caracteres: ");
+
+if len(contraseña) >= 7 and len(contraseña) <= 14:
+    print("La contraseña igresada es correcrta.")
+else:
+    print("La contraseña ingresada no es valida.")
+
+#Ejercicio 6
+
+import random
+
+aleatorios = [random.randint(1 , 100) for i in range (10)];
+
+from statistics import mode, median, mean;
+
+print("Numeros aleatorios: ", aleatorios)
+
+moda = mode(aleatorios);
+mediana = median(aleatorios);
+media = mean(aleatorios);
+
+print("Moda: ", moda)
+print("Mediana: ", mediana)
+print("media: ", media)
+
+
+if media > mediana and mediana > moda:
+    print("Sesgo positivo o a la derecha.")
+elif media < mediana and mediana < moda:
+    print("Sesgo negativo o a la izquierda.")
+elif media == moda == mediana:
+    print("Sin sesgo")
+else:
+    print("La distribucion no representa un sesgo claro.")
+
+#Ejercicio 7
+
+frase = input("Ingrese una frase o palabra: ")
+
+if frase and frase[-1].lower() in "aeiou":
+    print(frase, "!")
+else:
+    print(frase)
+
+#Ejercicio 8 
+
+nombre = input("Ingrese su nombre: ")
+opcion = int(input("Ingrese 1, 2 o 3 segun desee; 1: Mayusculas 2: minusculas y 3: Primera letra mayuscula."))
+
+if opcion == 1:
+    print(nombre.upper())
+elif opcion == 2:
+    print(nombre.lower())
+else:
+    print(nombre.title())
+
+#Ejercicio 9
+
+magnitud = float(input("Ingrese la magnitud del terremoto: "))
+
+if magnitud < 3:
+    print("Muy leve (imperceptible)")
+elif magnitud >= 3 and magnitud < 4:
+    print("Leve (Ligeramente perceptible)")
+elif magnitud >= 4 and magnitud < 5:
+    print("Moderado (sentido por personas pero generalmente no causa daños.)")
+elif magnitud >= 5 and magnitud < 6:
+    print("Fuerte (puede causar daños en estructuras debiles.)")
+elif magnitud >= 6 and magnitud < 7:
+    print("Muy fuerte (puede causar daños significativos)")
+elif magnitud >= 7:
+    print("Extremo (puede causar graves daños a gran escala)")
+
+#Ejercicio 10
+
+#Solicita al usuario el hemisferio (N para norte y S para sur)
+#.strip y .upper son para evitar errores con los datos ingresados por el usario (mayuscula, minuscula, espacios)
+hemisferio = input("¿En qué hemisferio te encuentras? (N/S): ").strip().upper()
+
+#Solicita el mes y el día
+mes = int(input("¿Qué mes es? (1-12): "))
+dia = int(input("¿Qué día es? (1-31): "))
+
+#Determina y muestra la estación según el hemisferio y la fecha
+if hemisferio == "N":
+    if (mes == 12 and dia >= 21) or (mes in [1, 2]) or (mes == 3 and dia <= 20):
+        print("De acuerdo la fecha ingresada, estás en Invierno.")
+    elif (mes == 3 and dia >= 21) or (mes in [4, 5]) or (mes == 6 and dia <= 20):
+        print("De acuerdo la fecha ingresada, estás en Primavera.")
+    elif (mes == 6 and dia >= 21) or (mes in [7, 8]) or (mes == 9 and dia <= 20):
+        print("De acuerdo la fecha ingresada, estás en Verano.")
+    elif (mes == 9 and dia >= 21) or (mes in [10, 11]) or (mes == 12 and dia <= 20):
+        print("De acuerdo la fecha ingresada, estás en Otoño.")
+    else:
+        print("Fecha no válida.")
+elif hemisferio == "S":
+    if (mes == 12 and dia >= 21) or (mes in [1, 2]) or (mes == 3 and dia <= 20):
+        print("De acuerdo la fecha ingresada, estás en Verano.")
+    elif (mes == 3 and dia >= 21) or (mes in [4, 5]) or (mes == 6 and dia <= 20):
+        print("De acuerdo la fecha ingresada, estás en Otoño.")
+    elif (mes == 6 and dia >= 21) or (mes in [7, 8]) or (mes == 9 and dia <= 20):
+        print("De acuerdo la fecha ingresada, estás en Invierno.")
+    elif (mes == 9 and dia >= 21) or (mes in [10, 11]) or (mes == 12 and dia <= 20):
+        print("De acuerdo la fecha ingresada, estás en Primavera.")
+    else:
+        print("Fecha no válida.")
+else:
+    print("Hemisferio no válido.")
