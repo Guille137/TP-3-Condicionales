@@ -1,0 +1,286 @@
+#EJERCICIOS ADICIONALES - ESTRUCTURAS CONDICIONALES.
+
+
+#EJERCICIO 1
+
+#Variables
+contraseña_correcta = "programacion1".strip().upper()
+#Pide al usuario que ingrese una contraseña
+contraseña_usuario = input("Introduce la contraseña: ") 
+
+#Condicion
+#Compara el valor ingresado por el usuario con la variable "contraseña_correcta"
+if contraseña_usuario == contraseña_correcta:
+    #Valor que imprime si se cumple la condicion
+    print("Contraseña correcta. Bienvenido.")
+else:
+    #Valor que imprime si no se cumple la primera condicion
+    print("Contraseña incorrecta. Intenta de nuevo.")
+
+#Preguntas de reflexion
+# - Si el usaurio ingresa la contraseña con mayuscula el programa da la segunda condicion.
+# - Mejoraria el codigo agregando una nueva condicion para otorgar una segunda oportunidad.
+# Codigo mejorado
+
+#Variables
+contraseña_correcta = "programacion1".upper()
+#Pide al usuario que ingrese una contraseña
+contraseña_usuario = input("Introduce la contraseña: ").upper() #.upper() para evitar el error de mayuscula que da la pregunta de reflexion.
+
+#Condicional
+#Compara el valor ingresado por el usuario con la variable "contraseña_correcta"
+if contraseña_usuario == contraseña_correcta:
+    #Valor que imprime si se cumple la condicion
+    print("Contraseña correcta. Bienvenido.")
+else:
+    #if anidada dentro del else que otorga segunda opcion para ingresar contraseña
+    contraseña_usuario = input("Introduce nuevamente la contraseña: ").upper()
+    if contraseña_usuario == contraseña_correcta:
+        print("Contraseña correcta. Bienvenido.")
+    elif contraseña_usuario != contraseña_correcta:
+        print("Incorrecto, te quedaste sin intentos.")
+
+#EJERCICIO 2
+
+#Variables.
+letra = input("Ingrese una letra: ");
+vocales = "AEIOUÁÉÍÓÚ";
+
+#Condicional if.
+if letra.upper() in vocales:
+    print("La letra ingresada es una vocal")
+else:
+    print("La letra ingresada no es una vocal")
+
+#Preguntas de reflexion
+# - Manejo de vocales con acento agregadas a la variable vocales, que luego seran siempre llevadas a mayusculas en el if.
+# - Para simplificar comparaciones use el in.
+
+#EJERCICIO 3
+
+#Variables
+#Otorgado el tipo de dato entero para evitar numeros decimales.
+num = int(input("Ingrese un numero: "));
+
+#Condicional
+#Tres condiciones donde mayor a cero, sera positivo, menor sera negativo y sino se cumple ninguna sera igual a cero.
+if num > 0:
+    print(f"El numero {num} es positivo")
+elif num < 0:
+    print(f"El numero {num} es negativo")
+else:
+    print("El numero es 0")
+
+#Preguntas de reflexion
+# - En este caso no podria ingresar un texto porque la variable tiene previamente un valor entero asignado. El programa da error.
+# - Para numeros decimales otorgaria el tipo de dato para decimales, es decir, float.
+
+#EJERCICIO 4
+
+#Variables
+num1 = int(input("Ingrese el primer numero: "));
+num2 = int(input("Ingrese el segundo numero: "));
+
+#Condicional
+#Comparacion de valores ingresados a las variables con mayor que (>) (<) e igual que (==).
+if num > num2:
+    print("El primer número ingresado es mayor.")
+elif num1 < num2:
+    print("El primer número ingresado es menor.")
+elif num1 == num2:
+    print("Los números ingresados son iguales.")
+
+#Preguntas de reflexion
+# - El programa lo mejoraria para comparar mas numeros, agregando mas condiciones "elif".
+# - No se puede ingresar valores no numericos porque las variables estan previamente asignadas con valor entero (int). El programa da error.
+
+#EJERCICIO 5
+
+#Variables
+temperatura = int(input("Ingrese la temperatura en grados ºC: "));
+
+if temperatura <= 10:
+    print("Hace frio.")
+elif temperatura > 10 and temperatura <= 25:
+    print("Esta templado.")
+elif temperatura > 25:
+    print("Hace calor.")
+
+#Preguntas de reflexion
+# - Pediria por pantalla al usuario que ingrese en ºF.
+# - Para añadir mas rangos consideraria agregar mas comparativas y condiciones elif.
+
+#EJERCICIO 6 
+
+#Variable
+año = int(input("Ingresa un año: "))
+
+#Condicional
+#Verifica si es bisiesto
+if (año % 4 == 0 and año % 100 != 0) or (año % 400 == 0):
+    print("Se ingreso un año bisiesto")
+else:
+    print("Se ingreso un año no bisiesto")
+
+#Preguntas de reflexion
+# - 1900 es divisible por 4, también es divisible por 100 pero no por 400 por lo que no se cumple la condicion.
+# - Para que el año sea positivo agregaria una condicion if inicialmente que imprima un mensaje solicitando
+# un año en valor positivo.
+# if anio <= 0:
+#   print("Por favor, ingresa un año positivo.")
+
+#EJERCICIO 7
+
+#Variable
+#Pedir una frase o palabra al usuario
+texto = input("Ingresa una frase o palabra: ")
+
+#Condicional
+#Verificar si termina en punto
+if texto[-1] != ".":
+    texto = texto + "."
+
+#Imprime el resultado
+print("Resultado:", texto)
+
+#Preguntas de reflexion
+# - Para manejar las frases que terminan en espacios usaria .rstrip() que sirve para eliminar todos los espacios
+# creando una nueva variable con el valor en limpio.
+# - Al encontrarse otro signo al final de la frase el punto igual se agregaria podria solucionarse con un "not in".
+
+#EJERCICIO 8
+
+#Variable
+#Pide al usuario que cree una contraseña
+contraseña = input("Crea una contraseña: ")
+
+#Condicional
+#Usa condicionales con or para comprobar si hay al menos una letra mayúscula. 
+#Hace lo mismo para verificar si hay al menos un número.
+if len(contraseña) >= 8 and len(contraseña) <= 20:
+    if "A" in contraseña or "B" in contraseña or "C" in contraseña or "D" in contraseña or \
+       "E" in contraseña or "F" in contraseña or "G" in contraseña or "H" in contraseña or \
+       "I" in contraseña or "J" in contraseña or "K" in contraseña or "L" in contraseña or \
+       "M" in contraseña or "N" in contraseña or "O" in contraseña or "P" in contraseña or \
+       "Q" in contraseña or "R" in contraseña or "S" in contraseña or "T" in contraseña or \
+       "U" in contraseña or "V" in contraseña or "W" in contraseña or "X" in contraseña or \
+       "Y" in contraseña or "Z" in contraseña:
+        if "0" in contraseña or "1" in contraseña or "2" in contraseña or "3" in contraseña or \
+           "4" in contraseña or "5" in contraseña or "6" in contraseña or "7" in contraseña or \
+           "8" in contraseña or "9" in contraseña:
+            print("¡Felicitaciones! Creaste tu contraseña.")
+        else:
+            print("La contraseña no es segura.")
+    else:
+        print("La contraseña no es segura.")
+else:
+    print("La contraseña no es segura.")
+
+#Preguntas de reflexion.
+
+# - Para verificar si la contraseña contiene al menos un caracter especial (todos aquellos que no son letras o numeros)
+#podria usar condicionales con in.
+# - Es importante por varios motivos uno de ellos es la usabilidad, contraseñas mas largas son mas dificiles de recordar
+#y escribir correctamente.
+
+#EJERCICIO 9 
+
+#Variables
+#Pide al usuario que cree una contraseña
+contrasena = input("Crea una contraseña: ")
+
+#Verifica condición e imprime mensajes personalizados
+if len(contrasena) < 8:
+    print("La contraseña no es segura. Debe tener al menos 8 caracteres.")
+elif len(contrasena) > 20:
+    print("La contraseña no es segura. No debe tener más de 20 caracteres.")
+elif not ("A" in contrasena or "B" in contrasena or "C" in contrasena or "D" in contrasena or
+          "E" in contrasena or "F" in contrasena or "G" in contrasena or "H" in contrasena or
+          "I" in contrasena or "J" in contrasena or "K" in contrasena or "L" in contrasena or
+          "M" in contrasena or "N" in contrasena or "O" in contrasena or "P" in contrasena or
+          "Q" in contrasena or "R" in contrasena or "S" in contrasena or "T" in contrasena or
+          "U" in contrasena or "V" in contrasena or "W" in contrasena or "X" in contrasena or
+          "Y" in contrasena or "Z" in contrasena):
+    print("La contraseña no es segura. Debe contener al menos una mayúscula.")
+elif not ("0" in contrasena or "1" in contrasena or "2" in contrasena or "3" in contrasena or
+          "4" in contrasena or "5" in contrasena or "6" in contrasena or "7" in contrasena or
+          "8" in contrasena or "9" in contrasena):
+    print("La contraseña no es segura. Debe contener al menos un número.")
+else:
+    print("¡Felicitaciones! Creaste tu contraseña.")
+
+#Preguntas de reflexion
+# - Podria evitar repetir codigo al evaluar cada condicion con el uso de funciones.
+# - Mensajes claros y especificos ayudan al usuario a saber cual es el error en su entrada.
+
+#EJERCICIO 10
+
+#Variables
+#Pide las jugadas
+jugador1 = input("Jugador 1, elige piedra, papel o tijera: ").lower()
+jugador2 = input("Jugador 2, elige piedra, papel o tijera: ").lower()
+
+#Condicional
+#Determina resultado
+if jugador1 == jugador2:
+    print("EMPATE")
+elif jugador1 == "piedra" and jugador2 == "tijera":
+    print("GANA JUGADOR 1")
+elif jugador1 == "piedra" and jugador2 == "papel":
+    print("GANA JUGADOR 2")
+elif jugador1 == "papel" and jugador2 == "piedra":
+    print("GANA JUGADOR 1")
+elif jugador1 == "papel" and jugador2 == "tijera":
+    print("GANA JUGADOR 2")
+elif jugador1 == "tijera" and jugador2 == "papel":
+    print("GANA JUGADOR 1")
+elif jugador1 == "tijera" and jugador2 == "piedra":
+    print("GANA JUGADOR 2")
+else:
+    print("Entrada inválida. Asegúrate de escribir piedra, papel o tijera correctamente.")
+
+#Preguntas de reflexion
+# - Las entradas invalidas las maneje con un else que imprime el mensaje que se ve al final en dicha condicion.
+# - Para simplificar las comparaciones usaria diccionarios.
+
+#Bonus - Diagrama de flujo
+# ┌────────────────────────────────────────────┐
+# │         INICIO DEL PROGRAMA                │
+# └────────────────────────────────────────────┘
+#                ↓
+#     ┌───────────────────────┐
+#     │ Pedir jugada jugador1 │
+#     └───────────────────────┘
+#                ↓
+#     ┌───────────────────────┐
+#     │ Pedir jugada jugador2 │
+#     └───────────────────────┘
+#                ↓
+#     ┌────────────────────────────┐
+#     │ ¿jugador1 == jugador2?     │
+#     └────────────────────────────┘
+#         ↓Sí             ↓No
+#   ┌────────────┐   ┌────────────────────────────┐
+#   │  EMPATE    │   │ Evaluar combinaciones      │
+#   └────────────┘   └────────────────────────────┘
+#                        ↓
+#        ┌────────────────────────────────────────┐
+#        │ ¿jugador1 == "piedra" y jugador2 == "tijera"? │
+#        └────────────────────────────────────────┘
+#               ↓Sí             ↓No
+#       ┌──────────────┐   ┌────────────────────────────────────────┐
+#       │GANA JUGADOR 1│   │¿jugador1 == "piedra" y jugador2 == "papel"? │
+#       └──────────────┘   └────────────────────────────────────────┘
+#               ↓Sí             ↓No
+#       ┌──────────────┐   ┌────────────────────────────────────────┐
+#       │ GANA JUGADOR 2   │... (continuar con otras combinaciones) │
+#       └──────────────┘   └────────────────────────────────────────┘
+#                ↓
+#        ┌────────────────────┐
+#        │ Mostrar resultado  │
+#        └────────────────────┘
+#                ↓
+#        ┌────────────────────┐
+#        │      FIN           │
+#        └────────────────────┘
+#Sepan entender que hice el diagrama como pude.
